@@ -1,0 +1,131 @@
+.benchAccess{background:#2d765d;color:#fff7dc;width:100%;padding:11px 14px;border:2px solid #184738;border-radius:8px;box-shadow:0 2px #16382d,inset 0 2px #78a98c;justify-content:space-between;margin:12px 0 4px;gap:8px}
+.benchAccess kbd{color:#23553c;padding:1px 5px;background:#ffecaf;border:1px solid #183c36;font-size:12px;min-width:auto}
+.benchAccess span+span{font-size:13px;font-weight:600;color:#def5df}
+.gearList{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.gearList span{padding:4px 8px;border-radius:5px;font-size:12px;background:#deebd8;color:#246249}
+.panel.workshop{width:min(826px,100%);padding:19px 23px 16px;--pine:#24654f;--soil:#78532f;--line:#dbc69f}
+.workshop header{margin:0 0 14px}
+.craftSpace{display:grid;grid-template-columns: minmax(220px,32%) 1fr;gap:18px}
+.cookbook{min-width:0;display:flex;flex-direction:column;background:#f4e9d0;border:2px solid #ddc69b;border-radius:10px;overflow:hidden}
+.bookTitle,.stationTitle,.craftFooter,.materialTitle,.makeRow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.bookTitle{color:#fff6de;border-bottom:3px solid #1f483c;background:#306e58;padding:11px 12px;font-size:16px;justify-content:start}
+.bookTitle small{margin-left:auto;color:#dbefd9;font-weight:600;font-size:12px}
+.recipeFilters{display:flex;gap:2px;padding:8px 5px 6px}
+.recipeFilters button{flex:1;font-size:12px;height:28px;color:#795e37;border-radius:5px;white-space:nowrap;min-width:0}
+.recipeFilters [aria-pressed=true]{color:#fff;background:#805d37}
+.patternList{overflow-y:auto;flex:1 1 0;min-height:0;height:0;padding:0 6px 6px;scrollbar-width:thin;scrollbar-color:#b79b72 transparent;touch-action:pan-y}
+.patternList button{margin:3px 0;width:100%;border:2px solid transparent;background:#fff9e9;color:#263f4d;padding:5px 8px 5px 5px;min-height:56px;border-radius:7px;gap:9px;justify-content:start;text-align:left}
+.patternList button[aria-pressed=true],.ingredientShelf button[aria-pressed=true]{border-color:#ce8325;background:#ffebaa;box-shadow:inset 0 2px #fff5c6}
+.patternList button:hover,.ingredientShelf button:hover,.workSurface button:not(:disabled):hover{border-color:#d99a3e}
+.itemArt,.ingredientShelf button{background:#f0ddbb;display:grid;place-items:center;width:39px;aspect-ratio:1;border-radius:6px;flex:none}
+.workshop img{image-rendering:pixelated;display:block;pointer-events:none}
+.itemArt>*,.ingredientShelf button>:first-child{width:83%;height:auto}
+.patternList button>svg,.possible{margin-left:auto;width:15px;height:15px;color:#9b8264}
+.patternList button>.made{color:#217355}
+.possible{background:#44965b;box-shadow:0 0 0 3px #d1e9c9;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.patternLabel{font-size:14px;white-space:nowrap}
+.patternLabel small{display:block;font-size:11px;color:#765d40;margin-top:4px;font-weight:600}
+.station{min-width:0;display:flex;flex-direction:column}
+.stationTitle{font-size:15px;color:var(--soil);margin:0 0 9px}
+.stationTitle button,.craftFooter button{font-size:13px;color:var(--pine);gap:5px;padding:5px}
+.workSurface{display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,28px);background-color:#dab98b;background-image:repeating-linear-gradient(to bottom,#f9db9f55 0 3px,transparent 3px 36px,#a67a4f38 36px 38px);padding:14px 8px;border:2px solid #a97949;box-shadow:inset 0 3px #f3d9a9,inset 0 -3px #b380474d;border-radius:10px}
+.craftGrid{display:grid;gap:5px;width:clamp(150px,23vh,190px);aspect-ratio:1}
+.craftGrid.n2{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.craftGrid.n3{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.craftGrid button,.result{display:grid;place-items:center;background:#fff1cf;border:2px solid #895b37;border-radius:6px;box-shadow:inset 0 3px 0 #dec39c,0 2px #ffecb0;position:relative;min-width:0;min-height:0}
+.craftGrid button>img,.craftGrid button>svg:not(.lucide-plus){width:76%;height:auto}
+.craftGrid .lucide-plus{color:#a18a61}
+.craftGrid button.insufficient{background:#f7d1bb;border-color:#a9523c;box-shadow:inset 0 2px #dfa78b}
+.insufficient img{opacity:.54}
+.insufficient:after{content:'!';position:absolute;right:3px;bottom:3px;color:white;background:#b64832;width:14px;height:14px;font-size:12px;border-radius:50%}
+.craftArrow{color:#795232;filter:drop-shadow(0 2px #f7ddab);width:32px;height:32px}
+.product{text-align:center;min-width:82px;color:#4a351f;font-size:14px;text-shadow:0 1px #f7ddab}
+.result{width:82px;height:82px;margin:0 auto 8px}
+.result.readyResult{background:#edffcd;border-color:#347254;box-shadow:0 0 0 3px #fff0bc,inset 0 3px #bad79a}
+.result>img,.result>svg{width:80%;height:auto}
+.result>span{font-size:40px;color:#b69b68}
+.result strong,.ingredientShelf strong{position:absolute;bottom:2px;right:2px;padding:1px 3px;border-radius:4px;background:#172d40dd;color:white;font:bold 14px/1.1 Consolas,monospace;text-shadow:none}
+.recipeDetail{min-height:70px;margin-top:12px}
+.ingredients{display:flex;flex-wrap:wrap;gap:5px}
+.ingredients span{background:#dceed6;color:var(--pine);padding:5px 7px;border-radius:5px;font-size:12px}
+.ingredients .miss{background:#f8e0d1;color:#983a25}
+.recipeDetail p{margin:6px 0 9px;font-size:13px;color:#536678;line-height:1.45;font-weight:600}
+.makeRow{gap:14px}
+.stepCount{display:flex;align-items:center;font-size:14px;gap:4px;white-space:nowrap}
+.stepCount b{min-width:42px;text-align:center}
+.stepCount button{height:33px;min-width:31px;padding:0 5px;border-radius:6px;background:#efe3c8;color:#624727;border:1px solid #c9b18a;font-size:13px}
+.stepCount svg{width:15px;height:15px}
+.stepCount button:disabled{opacity:.47}
+.workshop .buildNow{margin:0;height:42px;font-size:16px;letter-spacing:.015em;flex:1}
+.workshop button:disabled{cursor:default;transform:none!important;filter:none}
+.workshop .buildNow:disabled{background:#eee5d1;color:#84765f;border-color:#b9ab8e;box-shadow:0 2px #b9ab8e}
+.buildNow:disabled:before{display:none}
+.materialTitle{margin:18px 0 8px;justify-content:start;font-size:14px}
+.materialTitle small,.ingredientShelf small,.craftFooter small{font-size:12px;color:#68717a;font-weight:600}
+.ingredientShelf{padding:7px;display:flex;gap:5px;flex-wrap:wrap;border-radius:7px;background:#f2e5c8;max-height:116px;overflow:auto;touch-action:pan-y}
+.ingredientShelf button{border:2px solid #c5a779;background:#fff6e1;position:relative;width:45px;cursor:grab}
+.ingredientShelf strong{font-size:11px;pointer-events:none}
+.craftFooter{margin-top:14px;padding-top:10px;border-top:2px solid #ecdcbf}
+.craftFooter button{font-size:14px}
+@media(max-width:720px){
+ .panel.workshop{padding:14px 12px 10px}
+ .craftSpace{display:flex;flex-direction:column;gap:10px}
+ .workshop header{margin:1px 6px 10px}
+ .workshop header h2{font-size:21px}
+ .workshop header .icon{width:28px}
+ .cookbook{display:grid;grid-template-columns:76px 1fr;align-items:center}
+ .bookTitle{border:none;background:transparent;color:#564328;font-size:13px;padding:3px 5px;gap:3px}
+ .bookTitle svg{width:15px}
+ .bookTitle small{display:none}
+ .recipeFilters{padding:4px 4px 3px}
+ .patternList{display:flex;grid-column:1/-1;gap:4px;height:auto;padding:0 4px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;touch-action:pan-x}
+ .patternList button{display:flex;flex-direction:column;flex:none;gap:2px;width:76px;padding:4px 2px;position:relative;margin:0}
+ .patternLabel{font-size:12px;text-align:center}
+ .patternLabel small{font-size:10px;margin-top:2px}
+ .patternList button>svg,.possible{position:absolute;right:3px;top:4px;width:11px;height:11px}
+ .possible{width:7px;height:7px;right:1px;top:8px}
+ .itemArt{width:31px;background:transparent}
+ .itemArt>*{width:100%}
+ .stationTitle{margin:0 0 5px;font-size:14px}
+ .craftGrid{width:min(43vw,166px);gap:4px}
+ .workSurface{gap:4vw;padding:11px 4px}
+ .craftArrow{width:25px}
+ .product{font-size:13px;min-width:72px}
+ .result{width:64px;height:64px}
+ .recipeDetail{margin-top:9px;min-height:56px}
+ .recipeDetail p{font-size:12px}
+ .makeRow{gap:7px}
+ .stepCount{gap:2px;font-size:12px}
+ .stepCount button{min-width:25px;height:30px;padding:0 4px;font-size:12px}
+ .stepCount b{min-width:34px}
+ .workshop .buildNow{height:38px;font-size:14px}
+ .ingredients span{font-size:11px;padding:4px 5px}
+ .materialTitle{margin-top:14px;font-size:13px}
+ .materialTitle small{font-size:11px}
+ .ingredientShelf{max-height:97px;padding:5px}
+ .ingredientShelf button{width:39px}
+ .craftFooter{margin-top:9px;padding-top:6px}
+ .craftFooter small{display:none}
+}
+@media(max-height:540px) and (orientation:landscape) and (min-width:721px){
+ .panel.workshop{padding:9px 15px}
+ .workshop header{margin-bottom:7px}
+ .workshop header h2{font-size:19px}
+ .workshop header .icon{width:27px}
+ .station{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .stationTitle,.makeRow,.materialTitle,.ingredientShelf{grid-column:span 2;margin:0}
+ .workSurface{gap:6px;padding:7px}
+ .craftGrid{width:100px;gap:3px}
+ .result{height:46px;width:46px;margin:0 auto 3px}
+ .product{font-size:11px;min-width:56px}
+ .craftArrow{width:16px}
+ .recipeDetail{margin:0}
+ .workshop .buildNow{height:33px;font-size:14px}
+ .ingredientShelf{max-height:54px}
+ .ingredientShelf button{width:36px}
+ .materialTitle{margin-top:4px}
+ .craftFooter{margin-top:7px;padding-top:3px}
+}
+
+@media(max-width:500px){.hud .tools .craftTool{display:none}}
+@media(hover:hover){.benchAccess:hover,.stepCount button:enabled:hover,.recipeFilters button:hover{filter:brightness(.94)}}

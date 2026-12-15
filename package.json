@@ -1,0 +1,26 @@
+{
+  "name": "skyloom-lan",
+  "type": "module",
+  "private": true,
+  "version": "1.4.0",
+  "dependencies": {
+    "esbuild": "0.28.0",
+    "lucide-react": "1.31.0",
+    "qrcode-generator": "1.4.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/shared.mjs && node scripts/build.mjs && node scripts/build.mjs outputs/Skyloom-Survival.html",
+    "pretest": "node scripts/shared.mjs",
+    "test": "node checks/play.mjs && node checks/infinite.mjs && node --no-warnings checks/survival.mjs && node --no-warnings checks/crafting.mjs && node --no-warnings checks/client.mjs",
+    "publish:local": "npm run build && node scripts/publish-local.mjs",
+    "start": "node outputs/Skyloom-LAN/system/manage.mjs start",
+    "stop": "node outputs/Skyloom-LAN/system/manage.mjs stop"
+  }
+}

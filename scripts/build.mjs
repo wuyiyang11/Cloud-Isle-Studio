@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import fs from 'node:fs';
+import path from 'node:path';
+const dest=path.resolve(process.argv[2]||'release/system/index.html');
+const result=await build({stdin:{contents:"import {createRoot} from 'react-dom/client';import Game from './app/Game.jsx';createRoot(document.getElementById('app')).render(<Game/>);",resolveDir:process.cwd(),loader:'jsx'},bundle:true,format:'iife',minify:true,write:false,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},legalComments:'inline'});
+const css=(fs.readFileSync('app/globals.css','utf8')+'\n'+fs.readFileSync('app/survival.css','utf8')+'\n'+fs.readFileSync('app/workshop.css','utf8')).replace('/isle.png','data:image/png;base64,'+fs.readFileSync('public/isle.png').toString('base64'));
+const script=result.outputFiles[0].text.replaceAll(/<\/script/gi,'<\\/script');
+new Function(script);
+const licenses=['react','react-dom','scheduler','three','lucide-react'].map(p=>{const dir='node_modules/'+p;const file=fs.readdirSync(dir).find(f=>/^LICENSE/i.test(f));return file?p+'\n'+fs.readFileSync(dir+'/'+file,'utf8'):''}).join('\n\n').replaceAll('--','—');
+fs.mkdirSync(path.dirname(dest),{recursive:true});
+fs.writeFileSync(dest,'<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><link rel="icon" href="data:image/svg+xml;base64,'+fs.readFileSync("public/favicon.svg").toString("base64")+'"><title>云屿工坊 · '+(process.argv[2]?'单人版':'局域网版')+'</title><style>'+css+'</style><body><div id="app"></div><script>'+script+'</script><!--'+licenses+'\nQR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase. MIT license as included with this release. --></body></html>');console.log(dest);

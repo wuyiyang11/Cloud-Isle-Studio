@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {starter,transact,newLife,progress,damage,fallDamage,shelter,duration,nourish} from '../app/survival.js';
+import {key,world} from '../app/world.js';
+import {worlds} from '../release/system/worlds.mjs';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync} from 'node:fs';
+const filename=mkdtempSync('checks/room-')+'/old.sqlite';
+const old=new DatabaseSync(filename);
+old.exec("CREATE TABLE rooms(code TEXT PRIMARY KEY,born INTEGER NOT NULL);INSERT INTO rooms VALUES ('OLDCAMP2',100);");old.close();
+let db=worlds(filename);
+function sync(body,expect=200,host=true){
+ let got;
+ db.sync(body,host,(r,s=200)=>{assert.equal(s,expect,JSON.stringify(r));got=r});
+ return got
+}
+assert.equal(db.home,'OLDCAMP2');
+assert.equal(sync({action:'describe',code:db.home}).mode,'creative');
+const code=db.camp;
+const A={code,actor:'1'.repeat(40),uid:'a'.repeat(24),state:['星',4.5,33,17.5,0,.2],beyond:0};
+const B={...A,actor:'2'.repeat(40),uid:'b'.repeat(24),state:['风',6.5,33,17.5,0,.2]};
+const k=key(4,32,17);
+const mine={kind:'mine',key:k,block:12,id:'3'.repeat(24),version:0};
+assert.equal(sync({...A,cmd:mine}).pack.bag[12],1);
+assert.equal(sync({...A,cmd:mine}).pack.bag[12],1);
+assert(sync({...B,cmd:mine}).result.error);
+assert.equal(sync({...B,enter:true}).pack.bag[12],0);
+sync({...B,ops:[[k,16]]},403);
+sync({action:'create',mode:'survival'},403,false);
+assert(sync({...B,cmd:{...mine,kind:'place',block:16}}).result.error);
+assert(sync({...A,cmd:{...mine,id:'0'.repeat(24),version:1,key:key(5000,3,0)}}).result.error);
+const place={...mine,id:'4'.repeat(24),kind:'place',block:3};
+assert.equal(sync({...B,cmd:place}).pack.bag[3],5);
+assert.deepEqual(sync(A).ops,[[k,3]]);
+assert.deepEqual(sync({...A,code:db.home}).ops,[]);
+db.close();db=worlds(filename);
+assert.equal(db.camp,code);
+assert.equal(sync({...A,enter:true}).pack.bag[12],1);
+assert.equal(sync({...B,enter:true}).pack.bag[3],5);
+assert.deepEqual(sync(A).ops,[[k,3]]);
+db.close();
+console.log('PASS migration, competing miners, retry, consumption, restart, creative isolation');
+let bag=starter();bag[7]=1;bag[11]=1;bag[2]=2;bag[4]=2;bag[14]=1;
+for(const recipe of ['wood','lamp','fruit','glove'])bag=transact(bag,{kind:'craft',recipe}).bag;
+assert.deepEqual([bag[2],bag[3],bag[8],bag[25],bag[26]],[0,8,2,6,1]);
+assert(transact(bag,{kind:'craft',recipe:'wood'}).error);
+assert.equal(transact(bag,{kind:'eat'}).bag[25],5);
+assert(duration(4,true)<duration(4,false));
+const life=newLife();damage(life,fallDamage(7),'摔落');assert.equal(life.hp,16);
+for(let i=0;i<9;i++)progress(life,1);assert.equal(life.hp,18);
+life.food=4;nourish(life);assert.equal(life.food,10);
+for(let i=0;i<52;i++)progress(life,1,{night:true});assert(life.hp<18);
+for(let i=0;i<12;i++)progress(life,1,{night:true,safe:true});assert.equal(life.cold,0);
+for(let i=0;i<30;i++)progress(life,1,{underwater:true});assert.equal(life.hp,0);assert.equal(life.reason,'溺水');
+assert.equal(fallDamage(3.01),0);
+let hungry=newLife();hungry.food=0;for(let i=0;i<122;i++)progress(hungry,1);assert.equal(hungry.reason,'饥饿');
+let w=world();assert(!shelter(w,4,33,17).safe);w.set(key(5,33,17),8);assert(shelter(w,4,33,17).lamp);
+w.set(key(5,33,17),0);w.set(key(4,36,17),3);assert(shelter(w,4,33,17).roof);
+console.log('PASS recipes, leaves, equipment, hunger, healing, drowning, falling, shelter and cold')

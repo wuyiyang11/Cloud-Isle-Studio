@@ -1,24 +1,80 @@
-# Compiled class file
-*.class
-
-# Log file
+# Dependencies, development caches and local settings
+node_modules/
+.cache/
+.vite/
+coverage/
+dist/
+build/
+*.tsbuildinfo
 *.log
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.openai/
+.wrangler/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
+# Local archives, test installations and published games
+/archive/
+/trial/
+/outputs/
+/Skyloom*.html
 *.zip
+*.7z
+*.tar
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+*.exe
+*.class
+*.jar
 hs_err_pid*
 replay_pid*
+
+# Private worlds, server state and room invitations
+存档/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+running.json
+房间地址.txt
+邀请好友.png
+生存邀请.png
+/checks/room-*/
+/checks/craft-*/
+
+# Rebuilt by scripts/shared.mjs, build.mjs and publish-local.mjs
+/release/system/index.html
+/release/system/favicon.svg
+/release/system/grid.mjs
+/release/system/rules.mjs
+/release/system/qrcode.cjs
+/release/system/NODE-LICENSE.txt
+
+# Retired migration scripts, old checks and CSS already in globals.css
+/scripts/adapt.mjs
+/scripts/engine13.mjs
+/scripts/finish.mjs
+/scripts/logic14.mjs
+/scripts/polish.mjs
+/scripts/release14.mjs
+/scripts/server13.mjs
+/scripts/ui13.mjs
+/scripts/ui14.mjs
+/checks/upgrade.mjs
+/checks/upgrade14.mjs
+/checks/verify.mjs
+/app/lan.css
